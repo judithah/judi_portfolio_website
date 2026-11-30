@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Judith Hernandez | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #e4d6c8;
+      --text: #16110e;
+      --text-muted: #4a3f36;
+      --accent: #9e1414;
+      --accent-soft: #c9a394;
+      --border: #c4b09c;
+      --brown-warm-1: #cbb8a6;
+      --brown-warm-2: #c0a892;
+      --brown-warm-3: #b09680;
+      --brown-dark: #2c1e15;
+      --brown-dark-light: #3d2b20;
+      --brown-dark-lighter: #4a3426;
+      --text-on-dark: #f3ebe3;
+      --text-on-dark-muted: #d8cdc2;
+      --brown-square-outline: #4e331c;
+      --brown-square-fill: #3f2918;
+      --brown-sq-a: #5c412c;
+      --brown-sq-b: #4e331c;
+      --brown-sq-c: #3f2918;
+      --brown-sq-d: #6a4c30;
+      --brown-sq-e: #4a3424;
+      --brown-sq-f: #5a3e26;
+      --red-deep-1: #6e2222;
+      --red-deep-2: #7e2c2c;
+      --red-deep-3: #501616;
+      --red-deep-4: #762828;
+      --red-bright-1: #9a2e2e;
+      --red-bright-2: #a83838;
+      --red-bright-3: #8a2424;
+      --red-bright-4: #b04040;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 1rem;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Hero */
+    header {
+      position: relative;
+      min-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 3.5rem 0;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .hero-squares {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-squares .square {
+      position: absolute;
+      border: 2px solid var(--brown-square-outline);
+      background: var(--brown-square-fill);
+      opacity: 0.16;
+    }
+
+    .hero-squares .square.fill {
+      border: none;
+      background: var(--brown-square-fill);
+      opacity: 0.52;
+    }
+
+    .hero-squares .square.light-only {
+      border: none;
+      background: var(--brown-square-fill);
+      opacity: 0.12;
+    }
+
+    .hero-squares .square.shade-b { border-color: var(--brown-sq-b); background: var(--brown-sq-b); }
+    .hero-squares .square.shade-c { border-color: var(--brown-sq-c); background: var(--brown-sq-c); }
+    .hero-squares .square.shade-d { border-color: var(--brown-sq-d); background: var(--brown-sq-d); }
+    .hero-squares .square.shade-e { border-color: var(--brown-sq-e); background: var(--brown-sq-e); }
+    .hero-squares .square.shade-f { border-color: var(--brown-sq-f); background: var(--brown-sq-f); }
+    .hero-squares .square.fill.shade-b { background: var(--brown-sq-b); }
+    .hero-squares .square.fill.shade-d { background: var(--brown-sq-d); }
+    .hero-squares .square.fill.shade-f { background: var(--brown-sq-f); }
+    .hero-squares .square.light-only.shade-b { background: var(--brown-sq-b); }
+    .hero-squares .square.light-only.shade-d { background: var(--brown-sq-d); }
+    .hero-squares .square.light-only.shade-e { background: var(--brown-sq-e); }
+
+    .hero-squares .square.red-1 { border-color: var(--red-deep-1); background: var(--red-deep-1); }
+    .hero-squares .square.red-2 { border-color: var(--red-deep-2); background: var(--red-deep-2); }
+    .hero-squares .square.red-3 { border-color: var(--red-deep-3); background: var(--red-deep-3); }
+    .hero-squares .square.red-4 { border-color: var(--red-deep-4); background: var(--red-deep-4); }
+    .hero-squares .square.fill.red-1 { background: var(--red-deep-1); }
+    .hero-squares .square.fill.red-2 { background: var(--red-deep-2); }
+    .hero-squares .square.fill.red-3 { background: var(--red-deep-3); }
+    .hero-squares .square.light-only.red-1 { background: var(--red-deep-1); }
+    .hero-squares .square.light-only.red-2 { background: var(--red-deep-2); }
+    .hero-squares .square.light-only.red-4 { background: var(--red-deep-4); }
+    .hero-squares .square.red-b1 { border-color: var(--red-bright-1); background: var(--red-bright-1); }
+    .hero-squares .square.red-b2 { border-color: var(--red-bright-2); background: var(--red-bright-2); }
+    .hero-squares .square.red-b3 { border-color: var(--red-bright-3); background: var(--red-bright-3); }
+    .hero-squares .square.fill.red-b1 { background: var(--red-bright-1); }
+    .hero-squares .square.fill.red-b2 { background: var(--red-bright-2); }
+    .hero-squares .square.light-only.red-b1 { background: var(--red-bright-1); }
+    .hero-squares .square.light-only.red-b2 { background: var(--red-bright-2); }
+
+    .hero-squares .sq1  { width: 176px; height: 160px; top: 5%;   left: 0%; }
+    .hero-squares .sq2  { width: 120px; height: 110px; top: 28%;   left: 0%; }
+    .hero-squares .sq3  { width: 68px;  height: 64px;  top: 52%;  left: 0%; }
+    .hero-squares .sq4  { width: 220px; height: 200px; bottom: 3%; right: 0%; }
+    .hero-squares .sq5  { width: 84px;  height: 76px;  top: 18%;  right: 0%; }
+    .hero-squares .sq6  { width: 144px; height: 130px; bottom: 28%; right: 0%; }
+    .hero-squares .sq7  { width: 100px; height: 92px;  top: 72%;  left: 0%; }
+    .hero-squares .sq8  { width: 136px; height: 124px; top: 12%;  right: 0%; }
+    .hero-squares .sq9  { width: 76px;  height: 70px;  top: 42%;  left: 0%; }
+    .hero-squares .sq10 { width: 168px; height: 152px; bottom: 12%; left: 0%; }
+    .hero-squares .sq11 { width: 60px;  height: 54px;  top: 85%;  right: 0%; }
+    .hero-squares .sq12 { width: 124px; height: 112px; top: 38%;  right: 0%; }
+    .hero-squares .sq13 { width: 92px;  height: 84px;  top: 62%;  left: 1%; }
+    .hero-squares .sq14 { width: 80px;  height: 72px;  top: 78%;  right: 0%; }
+    .hero-squares .sq15 { width: 108px; height: 100px; bottom: 18%; left: 0%; }
+    .hero-squares .sq16 { width: 72px;  height: 66px;  top: 0%;   left: 0%; }
+    .hero-squares .sq17 { width: 56px;  height: 52px;  top: 0%;   left: 1%; }
+    .hero-squares .sq18 { width: 88px;  height: 80px;  top: 0%;   right: 0%; }
+    .hero-squares .sq19 { width: 64px;  height: 58px;  bottom: 0%; left: 0%; }
+    .hero-squares .sq20 { width: 48px;  height: 44px;  bottom: 0%; left: 1%; }
+    .hero-squares .sq21 { width: 84px;  height: 76px;  bottom: 0%; right: 0%; }
+    .hero-squares .sq22 { width: 60px;  height: 56px;  top: 0%;   left: 0%; }
+    .hero-squares .sq23 { width: 76px;  height: 70px;  top: 0%;   right: 1%; }
+    .hero-squares .sq24 { width: 44px;  height: 40px;  top: 0%;   left: 1%; }
+    .hero-squares .sq25 { width: 80px;  height: 72px;  top: 0%;   right: 0%; }
+    .hero-squares .sq26 { width: 56px;  height: 52px;  top: 0%;   right: 0%; }
+    .hero-squares .sq27 { width: 40px;  height: 36px;  top: 0%;   left: 0%; }
+    .hero-squares .sq28 { width: 52px;  height: 48px;  bottom: 0%; left: 0%; }
+    .hero-squares .sq29 { width: 76px;  height: 70px;  bottom: 0%; left: 0%; }
+    .hero-squares .sq30 { width: 48px;  height: 44px;  bottom: 0%; left: 1%; }
+    .hero-squares .sq31 { width: 68px;  height: 62px;  bottom: 0%; right: 0%; }
+    .hero-squares .sq32 { width: 56px;  height: 52px;  bottom: 0%; right: 0%; }
+    .hero-squares .sq33 { width: 44px;  height: 40px;  bottom: 0%; left: 0%; }
+    .hero-squares .sq34 { width: 58px;  height: 54px;  top: 0%;   left: 0%; }
+    .hero-squares .sq35 { width: 42px;  height: 38px;  top: 0%;   left: 1%; }
+    .hero-squares .sq36 { width: 70px;  height: 64px;  top: 0%;   right: 0%; }
+    .hero-squares .sq37 { width: 50px;  height: 46px;  top: 0%;   right: 1%; }
+    .hero-squares .sq38 { width: 62px;  height: 56px;  top: 0%;   left: 0%; }
+    .hero-squares .sq39 { width: 46px;  height: 42px;  top: 0%;   left: 1%; }
+    .hero-squares .sq40 { width: 54px;  height: 50px;  top: 0%;   right: 0%; }
+    .hero-squares .sq41 { width: 38px;  height: 34px;  top: 0%;   right: 0%; }
+    .hero-squares .sq42 { width: 48px;  height: 44px;  top: 0%;   left: 0%; }
+    .hero-squares .sq43 { width: 52px;  height: 48px;  bottom: 0%; left: 0%; }
+    .hero-squares .sq44 { width: 66px;  height: 60px;  bottom: 0%; left: 0%; }
+    .hero-squares .sq45 { width: 44px;  height: 40px;  bottom: 0%; right: 0%; }
+    .hero-squares .sq46 { width: 58px;  height: 52px;  bottom: 0%; right: 1%; }
+    .hero-squares .sq47 { width: 50px;  height: 46px;  bottom: 0%; left: 1%; }
+    .hero-squares .sq48 { width: 64px;  height: 58px;  bottom: 0%; left: 0%; }
+    .hero-squares .sq49 { width: 42px;  height: 38px;  bottom: 0%; right: 0%; }
+    .hero-squares .sq50 { width: 56px;  height: 50px;  bottom: 0%; right: 0%; }
+    .hero-squares .sq51 { width: 46px;  height: 42px;  bottom: 0%; left: 0%; }
+
+    /* Confetti fall */
+    .hero-confetti {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .hero-confetti .confetti {
+      position: absolute;
+      top: -20px;
+      width: 8px;
+      height: 8px;
+      background: var(--brown-square-fill);
+      opacity: 0.5;
+    }
+
+    .hero-confetti .confetti.mid { width: 12px; height: 12px; }
+    .hero-confetti .confetti.lg { width: 16px; height: 16px; }
+    .hero-confetti .confetti.red { background: var(--red-deep-1); }
+    .hero-confetti .confetti.red2 { background: var(--red-deep-3); }
+    .hero-confetti .confetti.red-bright { background: var(--red-bright-1); }
+    .hero-confetti .confetti.red-bright2 { background: var(--red-bright-2); }
+    .hero-confetti .confetti.brown { background: var(--brown-sq-b); }
+    .hero-confetti .confetti.tan { background: var(--brown-sq-d); }
+
+    .hero-confetti .confetti.star {
+      background: none;
+      width: auto;
+      height: auto;
+      font-size: 1.25rem;
+      line-height: 1;
+      opacity: 0.7;
+    }
+
+    .hero-confetti .confetti.star.sm { font-size: 1rem; }
+    .hero-confetti .confetti.star.lg { font-size: 1.5rem; }
+
+    @keyframes confetti-fall {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity: 0.5;
+      }
+      10% {
+        opacity: 0.6;
+      }
+      90% {
+        opacity: 0.4;
+      }
+      100% {
+        transform: translateY(150vh) translateX(30px) rotate(360deg);
+        opacity: 0.2;
+      }
+    }
+
+    @keyframes confetti-fall-left {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity: 0.5;
+      }
+      100% {
+        transform: translateY(150vh) translateX(-25px) rotate(-360deg);
+        opacity: 0.2;
+      }
+    }
+
+    .hero-confetti .confetti {
+      animation: confetti-fall 18s linear infinite;
+    }
+
+    .hero-confetti .confetti.drift-l {
+      animation-name: confetti-fall-left;
+    }
+
+    .hero-confetti .confetti.d1 { left: 5%;  animation-delay: 0s;   animation-duration: 16s; }
+    .hero-confetti .confetti.d2 { left: 12%; animation-delay: 1.2s; animation-duration: 20s; }
+    .hero-confetti .confetti.d3 { left: 22%; animation-delay: 0.3s; animation-duration: 18s; }
+    .hero-confetti .confetti.d4 { left: 35%; animation-delay: 2s;   animation-duration: 17s; }
+    .hero-confetti .confetti.d5 { left: 48%; animation-delay: 0.8s; animation-duration: 22s; }
+    .hero-confetti .confetti.d6 { left: 58%; animation-delay: 1.5s; animation-duration: 19s; }
+    .hero-confetti .confetti.d7 { left: 68%; animation-delay: 0.1s; animation-duration: 21s; }
+    .hero-confetti .confetti.d8 { left: 78%; animation-delay: 2.2s; animation-duration: 16s; }
+    .hero-confetti .confetti.d9 { left: 88%; animation-delay: 1s;   animation-duration: 20s; }
+    .hero-confetti .confetti.d10 { left: 95%; animation-delay: 1.8s; animation-duration: 19s; }
+    .hero-confetti .confetti.d11 { left: 8%;  animation-delay: 3s;   animation-duration: 18s; }
+    .hero-confetti .confetti.d12 { left: 28%; animation-delay: 2.5s; animation-duration: 17s; }
+    .hero-confetti .confetti.d13 { left: 42%; animation-delay: 0.5s; animation-duration: 21s; }
+    .hero-confetti .confetti.d14 { left: 55%; animation-delay: 2.8s; animation-duration: 15s; }
+    .hero-confetti .confetti.d15 { left: 72%; animation-delay: 1.3s; animation-duration: 18s; }
+    .hero-confetti .confetti.d16 { left: 92%; animation-delay: 0.6s; animation-duration: 20s; }
+    .hero-confetti .confetti.d17 { left: 18%; animation-delay: 2.1s; animation-duration: 19s; }
+    .hero-confetti .confetti.d18 { left: 52%; animation-delay: 0.4s; animation-duration: 21s; }
+    .hero-confetti .confetti.d19 { left: 65%; animation-delay: 1.7s; animation-duration: 16s; }
+    .hero-confetti .confetti.d20 { left: 82%; animation-delay: 2.6s; animation-duration: 20s; }
+    .hero-confetti .confetti.d21 { left: 32%; animation-delay: 0.9s; animation-duration: 17s; }
+    .hero-confetti .confetti.d22 { left: 75%; animation-delay: 1.4s; animation-duration: 19s; }
+
+    header .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-tag {
+      font-size: 1.05rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 600;
+      line-height: 1.15;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-sub {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 28ch;
+    }
+
+    /* Sections */
+    section {
+      padding: 4rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    section.about-section {
+      background: var(--brown-dark);
+    }
+
+    section.about-section h2 {
+      color: var(--text-on-dark);
+    }
+
+    section.about-section p {
+      color: var(--text-on-dark-muted);
+    }
+
+    section.about-section .about-content {
+      display: flex;
+      align-items: flex-start;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    section.about-section .about-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    section.about-section .about-logos {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+      flex-shrink: 0;
+    }
+
+    section.about-section .about-image {
+      max-width: 180px;
+      height: auto;
+      filter: brightness(0) invert(1);
+      display: block;
+    }
+
+    section.about-section .about-logos .about-image:first-child {
+      max-width: 145px;
+      margin-left: 55px;
+    }
+
+    section.about-section .about-logos .about-image:nth-child(2) {
+      max-width: 255px;
+    }
+
+    @media (max-width: 520px) {
+      section.about-section .about-content {
+        flex-direction: column;
+      }
+      section.about-section .about-image {
+        max-width: 140px;
+      }
+      section.about-section .about-logos .about-image:first-child {
+        max-width: 110px;
+        margin-left: 35px;
+      }
+      section.about-section .about-logos .about-image:nth-child(2) {
+        max-width: 180px;
+      }
+    }
+
+    section.projects-section {
+      background: var(--brown-dark-lighter);
+    }
+
+    section.projects-section h2,
+    section.projects-section .project-title {
+      color: var(--text-on-dark);
+      font-size: 1.5rem;
+    }
+
+    section.projects-section .project-desc,
+    section.projects-section p {
+      color: var(--text-on-dark-muted);
+    }
+
+    section.projects-section .project-link {
+      color: var(--text-on-dark);
+    }
+
+    section.skills-section {
+      background: var(--brown-dark-light);
+    }
+
+    section.skills-section h2 {
+      color: var(--text-on-dark);
+    }
+
+    section.skills-section .skill-tag {
+      background: rgba(242, 235, 227, 0.2);
+      color: var(--text-on-dark);
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      color: var(--text);
+    }
+
+    p {
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    /* Projects */
+    .project-list {
+      list-style: none;
+    }
+
+    .project-list li {
+      padding: 1.25rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .project-list li:last-child {
+      border-bottom: none;
+    }
+
+    .project-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.02em;
+    }
+
+    .project-desc {
+      font-size: 0.95rem;
+      margin-bottom: 0;
+    }
+
+    .project-link {
+      font-size: 0.9rem;
+      color: var(--accent);
+      text-decoration: none;
+      margin-top: 0.5rem;
+      display: inline-block;
+    }
+
+    .project-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Skills */
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .skill-tag {
+      background: var(--accent-soft);
+      color: var(--text);
+      padding: 0.4rem 0.85rem;
+      border-radius: 2rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    /* Contact */
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .contact-divider {
+      color: var(--text-muted);
+    }
+
+    .contact-links a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .contact-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* Nav */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 1rem 1.5rem;
+      background: rgba(228, 214, 200, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+    }
+
+    nav .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    /* Footer */
+    footer {
+      padding: 2rem 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .footer-social-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: #0a66c2;
+      border: 1px solid #0a66c2;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .footer-social-link svg {
+      width: 16px;
+      height: 16px;
+      fill: #ffffff;
+    }
+
+    .footer-social-link:hover {
+      background: #004182;
+      border-color: #004182;
+    }
+
+    @media (max-width: 600px) {
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container">
+      <a href="#">Portfolio</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <header>
+    <div class="hero-confetti" aria-hidden="true">
+      <div class="confetti d1 red-bright"></div>
+      <div class="confetti d2 brown drift-l"></div>
+      <div class="confetti d3 mid tan drift-l"></div>
+      <div class="confetti d4 red-bright2"></div>
+      <div class="confetti d5 mid drift-l"></div>
+      <div class="confetti d6 lg brown"></div>
+      <div class="confetti d7 tan drift-l"></div>
+      <div class="confetti d8 red-bright"></div>
+      <div class="confetti d9 mid red-bright2 drift-l"></div>
+      <div class="confetti d10 brown"></div>
+      <div class="confetti d11 lg red-bright"></div>
+      <div class="confetti d12 tan"></div>
+      <div class="confetti d13 red-bright2"></div>
+      <div class="confetti d14 mid red-bright"></div>
+      <div class="confetti d15 brown"></div>
+      <div class="confetti d16 tan"></div>
+      <span class="confetti star d17">⭐</span>
+      <span class="confetti star sm d18 drift-l">⭐</span>
+      <span class="confetti star d19">⭐</span>
+      <span class="confetti star lg d20 drift-l">⭐</span>
+      <span class="confetti star sm d21">⭐</span>
+      <span class="confetti star d22 drift-l">⭐</span>
+    </div>
+    <div class="hero-squares" aria-hidden="true">
+      <div class="square sq1 shade-b"></div>
+      <div class="square sq2 fill shade-c"></div>
+      <div class="square sq3 shade-e"></div>
+      <div class="square sq4 fill shade-b"></div>
+      <div class="square sq5 fill shade-f"></div>
+      <div class="square sq6 shade-c"></div>
+      <div class="square sq7 light-only shade-b"></div>
+      <div class="square sq8 light-only shade-e"></div>
+      <div class="square sq9 light-only shade-c"></div>
+      <div class="square sq10 shade-d"></div>
+      <div class="square sq11 light-only shade-b"></div>
+      <div class="square sq12 shade-b"></div>
+      <div class="square sq13 light-only shade-c"></div>
+      <div class="square sq14 fill shade-c"></div>
+      <div class="square sq15 light-only shade-d"></div>
+      <div class="square sq16 shade-b"></div>
+      <div class="square sq17 light-only shade-e"></div>
+      <div class="square sq18 fill shade-c"></div>
+      <div class="square sq19 shade-d"></div>
+      <div class="square sq20 light-only shade-b"></div>
+      <div class="square sq21 fill shade-e"></div>
+      <div class="square sq22 fill shade-b"></div>
+      <div class="square sq23 shade-c"></div>
+      <div class="square sq24 light-only shade-d"></div>
+      <div class="square sq25 shade-e"></div>
+      <div class="square sq26 fill shade-c"></div>
+      <div class="square sq27 light-only shade-b"></div>
+      <div class="square sq28 shade-e"></div>
+      <div class="square sq29 fill shade-d"></div>
+      <div class="square sq30 light-only shade-c"></div>
+      <div class="square sq31 shade-b"></div>
+      <div class="square sq32 fill shade-e"></div>
+      <div class="square sq33 light-only shade-d"></div>
+      <div class="square sq34 fill shade-c"></div>
+      <div class="square sq35 light-only shade-b"></div>
+      <div class="square sq36 shade-e"></div>
+      <div class="square sq37 light-only shade-d"></div>
+      <div class="square sq38 shade-b"></div>
+      <div class="square sq39 fill shade-e"></div>
+      <div class="square sq40 shade-c"></div>
+      <div class="square sq41 light-only shade-b"></div>
+      <div class="square sq42 shade-d"></div>
+      <div class="square sq43 shade-e"></div>
+      <div class="square sq44 fill shade-c"></div>
+      <div class="square sq45 light-only shade-b"></div>
+      <div class="square sq46 shade-d"></div>
+      <div class="square sq47 fill shade-e"></div>
+      <div class="square sq48 shade-c"></div>
+      <div class="square sq49 light-only shade-d"></div>
+      <div class="square sq50 shade-b"></div>
+      <div class="square sq51 fill shade-e"></div>
+    </div>
+    <div class="container">
+      <p class="hero-tag">Master in Management, Chicago Booth School of Business</p>
+      <h1>Judith Hernandez</h1>
+    </div>
+  </header>
+
+  <section id="about" class="about-section">
+    <div class="container">
+      <h2>About</h2>
+      <div class="about-content">
+        <div class="about-text">
+          <p>
+            Hello! I earned my Master in Management from the Chicago Booth School of Business.
+        I have a BA in Media Arts & Design from the University of Chicago, where I established the foundation
+        for my interests; they sit at the intersection of marketing, design, data, and technology.
+          </p>
+          <p>Through internships and project-based work, I’ve supported marketing operations, business development, 
+        and audience growth for both early-stage and established organizations. I’m interested in how creative 
+        ideas move from concept to execution, and my work focuses on the structure and strategy that help ideas 
+        take shape and reach real people. I’m drawn to environments where clarity allows creativity to grow!
+
+          </p>
+        </div>
+        <div class="about-logos">
+          <img src="images/UChiShield.png" alt="University of Chicago shield" class="about-image">
+          <img src="images/Booth.png" alt="Chicago Booth School of Business" class="about-image">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="projects-section">
+    <div class="container">
+      <h2>Projects</h2>
+      <ul class="project-list">
+        <li>
+          <div class="project-title">Digital Campaigns</div>
+          <p class="project-desc">Strategic social storytelling and landing page design built to grow communities.</p>
+          <a href="project-digital-campaigns.html" class="project-link">View project →</a>
+        </li>
+        <li>
+          <div class="project-title">Data & Insights</div>
+          <p class="project-desc">Data analyses using Pandas and SQL to extract, structure, and translate complex datasets into actionable insights.</p>
+          <a href="project-data-insights.html" class="project-link">View project →</a>
+        </li>
+        <li>
+          <div class="project-title">BA Capstone Project</div>
+          <p class="project-desc">A real-time visual system built in TouchDesigner to generate live, responsive visuals for a performing musicians.</p>
+          <a href="project-ba-capstone.html" class="project-link">View project →</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="skills" class="skills-section">
+    <div class="container">
+      <h2>Skills</h2>
+      <div class="skills">
+        <span class="skill-tag">HTML/CSS</span>
+        <span class="skill-tag">SQL</span>
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">Snowflake</span>
+        <span class="skill-tag">Microsoft Office</span>
+        <span class="skill-tag">Adobe Suite</span>
+        <span class="skill-tag">Canva</span>
+        <span class="skill-tag">Procreate</span>
+        <span class="skill-tag">Asana</span>
+        <span class="skill-tag">Notion</span>
+        <span class="skill-tag">Touch Designer</span>
+        <span class="skill-tag">Max MSP</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <h2>Contact</h2>
+      <p>I'm open to new opportunities. Say hello!</p>
+      <div class="contact-links">
+        <a href="mailto:judithh@chicagobooth.edu">judithh@chicagobooth.edu</a>
+        <span class="contact-divider">|</span>
+        <a
+          href="https://www.linkedin.com/in/judith-hernandez-9a3a17221/"
+          class="footer-social-link"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn profile"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4.98 3.5C4.98 4.88 3.9 6 2.5 6S0 4.88 0 3.5 1.08 1 2.48 1s2.5 1.12 2.5 2.5zM.2 8.1h4.6V23H.2V8.1zM8.56 8.1h4.41v2.03h.06c.61-1.16 2.1-2.38 4.32-2.38 4.62 0 5.47 3.04 5.47 6.99V23h-4.6v-7.01c0-1.67-.03-3.82-2.33-3.82-2.33 0-2.69 1.82-2.69 3.7V23h-4.6V8.1z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">© 2026 Judith Hernandez.</div>
+  </footer>
+</body>
+</html>
